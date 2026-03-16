@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài Liệu Ôn Tập Kỹ Thuật (C#, SQL, React, OOP)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Tooltip custom style for better animation */
+        .tooltip-text {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .has-tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased leading-relaxed">
+
+    <div class="max-w-6xl mx-auto p-4 md:p-8">
+        
+        <header class="mb-10 border-b-4 border-blue-600 pb-6">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-blue-900 mb-2">Sổ Tay Kiến Thức Lập Trình</h1>
+            <p class="text-gray-600 text-lg">Tổng hợp OOP, C#, SQL Server, ReactJS, Pattern & Kinh nghiệm thực tế.</p>
+        </header>
+
+        <section class="mb-12 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="bg-blue-600 px-6 py-4">
+                <h2 class="text-xl font-bold text-white">1. OOP & C# Core</h2>
+            </div>
+            
+            <div class="p-6 md:p-8 space-y-8">
+                
+                <div>
+                    <h3 class="text-xl font-bold text-blue-800 border-b border-gray-200 pb-2 mb-4">4 Trụ Cột OOP</h3>
+                    <ul class="space-y-4 pl-4 border-l-2 border-blue-200">
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-blue-500"></span>
+                            <p><strong>Encapsulation (Đóng gói)</strong> — giấu data bên trong class, chỉ expose qua property/method. Dùng 
+                                <span class="has-tooltip relative cursor-help border-b border-dashed border-blue-600 text-blue-700 font-medium">access modifier
+                                    <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Phạm vi truy cập: quyết định ai được phép gọi đến biến/hàm này.</span>
+                                </span>: private, protected, internal, public.
+                            </p>
+                            <div class="mt-2 bg-yellow-50 border-l-4 border-yellow-500 p-3 text-sm text-yellow-900">
+                                💡 <strong>Đính chính (Hay nhầm):</strong> <code>internal</code> = trong cùng 
+                                <span class="has-tooltip relative cursor-help border-b border-dashed border-blue-600 text-blue-700">assembly
+                                    <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Tệp biên dịch đầu ra trong .NET (thường là file .dll hoặc .exe).</span>
+                                </span>. 
+                                Tuy nhiên, <code>protected internal</code> nghĩa là <strong>hoặc</strong> trong cùng assembly <strong>hoặc</strong> ở class kế thừa (phép OR). Cái bắt buộc phải thỏa mãn cả 2 điều kiện (phép AND) là <code>private protected</code> (từ C# 7.2).
+                            </div>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-blue-500"></span>
+                            <p><strong>Inheritance (Kế thừa)</strong> — class con dùng lại code của class cha. C# chỉ single inheritance với class, dùng interface để "giả" multiple.</p>
+                            <p class="text-sm text-gray-600 mt-1 pl-4">- Từ khóa: <mark class="bg-gray-200 px-1 rounded">base.Method()</mark>, <mark class="bg-gray-200 px-1 rounded">sealed</mark> để chặn kế thừa tiếp.</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-blue-500"></span>
+                            <p><strong>Polymorphism (Đa hình)</strong> — cùng tên method, hành vi khác nhau. Override (
+                                <span class="has-tooltip relative cursor-help border-b border-dashed border-blue-600 text-blue-700">runtime
+                                    <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Thời điểm ứng dụng đang chạy.</span>
+                                </span>) vs Overload (
+                                <span class="has-tooltip relative cursor-help border-b border-dashed border-blue-600 text-blue-700">compile-time
+                                    <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Thời điểm biên dịch mã nguồn.</span>
+                                </span>).</p>
+                            <p class="text-sm text-gray-600 mt-1 pl-4">- <mark class="bg-yellow-200 font-medium px-1 rounded">virtual/override</mark> = runtime polymorphism; <mark class="bg-gray-200 px-1 rounded">new</mark> keyword = hiding (che khuất method cha), khác với override.</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-blue-500"></span>
+                            <p><strong>Abstraction (Trừu tượng)</strong> — abstract class vs interface. Abstract class có thể có implementation, interface (C# 8+) cũng có default method.</p>
+                            <p class="text-sm text-gray-600 mt-1 pl-4">- <em>Khi nào dùng abstract class?</em> Khi các class con chia sẻ state/logic chung.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 p-5 rounded-lg border border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Interface vs Abstract Class</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Interface:</strong> contract thuần túy, không có state, class có thể implement nhiều interface. <br><span class="pl-6 text-sm text-gray-500">→ C# 8+ cho phép default implementation trong interface.</span></li>
+                        <li><strong>Abstract class:</strong> có thể có constructor, field, concrete method. Dùng khi muốn chia sẻ behavior chung.</li>
+                        <li><mark class="bg-green-200 text-green-900 px-2 py-1 rounded font-medium">Câu trả lời chuẩn:</mark> "Dùng interface khi define contract, abstract class khi có shared behavior/state".</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-blue-800 border-b border-gray-200 pb-2 mb-4">Value Type vs Reference Type</h3>
+                    <ul class="space-y-3 pl-4 border-l-2 border-blue-200 text-gray-700">
+                        <li><strong>Value type</strong> (struct, int, bool, enum): lưu ở 
+                            <span class="has-tooltip relative cursor-help border-b border-dashed border-blue-600 text-blue-700">stack
+                                <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Vùng nhớ tĩnh, truy xuất cực nhanh, tự động hủy biến khi thoát khỏi hàm.</span>
+                            </span>, copy khi gán.
+                            <br><span class="pl-4 text-red-600 font-medium">Lưu ý:</span> DateTime, Guid là struct → gán là copy! Hay gây bug khi nghĩ nó là reference.
+                        </li>
+                        <li><strong>Reference type</strong> (class, string, array): lưu ở 
+                            <span class="has-tooltip relative cursor-help border-b border-dashed border-blue-600 text-blue-700">heap
+                                <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Vùng nhớ động, chứa đối tượng lớn. Stack chỉ giữ con trỏ trỏ đến vùng nhớ Heap này.</span>
+                            </span>, gán chỉ copy reference (con trỏ).
+                        </li>
+                        <li><strong>Boxing/Unboxing:</strong> convert value type ↔ object. Chậm và tạo 
+                            <span class="has-tooltip relative cursor-help border-b border-dashed border-blue-600 text-blue-700">GC pressure
+                                <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Áp lực bộ thu gom rác do tạo ra quá nhiều object rác tạm thời.</span>
+                            </span>. Tránh dùng <code>ArrayList</code>, luôn dùng <code>List&lt;T&gt;</code>.
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-blue-800 border-b border-gray-200 pb-2 mb-4">async/await & Task</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><code>async</code> method trả về <code>Task</code>, <code>Task&lt;T&gt;</code> hoặc <code>void</code> (<strong>chỉ dùng void cho event handler</strong>).</li>
+                        <li><code>await</code> giải phóng thread hiện tại trả về thread pool, không block (chờ chết) như <code>Thread.Sleep()</code>.</li>
+                        <li><code>ConfigureAwait(false)</code>: dùng trong library để tránh deadlock, không cần thiết dùng trong ASP.NET Core (vì ASP.NET Core không có SynchronizationContext).</li>
+                        <li><code>Task.WhenAll</code> vs <code>Task.WhenAny</code>: chạy song song nhiều task. WhenAll đợi tất cả, WhenAny đợi cái đầu tiên xong.</li>
+                        <li><mark class="bg-red-200 text-red-900 px-1 rounded">Deadlock kinh điển:</mark> Gọi <code>.Result</code> hoặc <code>.Wait()</code> trên async method trong context có SynchronizationContext (WinForms, WPF, ASP.NET cũ).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-blue-800 border-b border-gray-200 pb-2 mb-4">LINQ & Lambda</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>
+                            <span class="has-tooltip relative cursor-help border-b border-dashed border-blue-600 text-blue-700">Deferred execution
+                                <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Thực thi trì hoãn: Truy vấn chưa được chạy ngay lúc khai báo.</span>
+                            </span>
+                        </strong>: LINQ query không chạy cho đến khi bị enumerate (gọi <code>foreach</code>, <code>.ToList()</code>, <code>.First()</code>...).</li>
+                        <li>Hay dùng: Where, Select, GroupBy, Join, Aggregate, Any/All, FirstOrDefault vs SingleOrDefault.</li>
+                        <li><strong>SingleOrDefault</strong> throw exception nếu có nhiều hơn 1 kết quả; <strong>FirstOrDefault</strong> thì không (chỉ lấy cái đầu và bỏ qua phần còn lại).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-blue-50 p-6 rounded-xl space-y-6">
+                    <h3 class="text-lg font-bold text-blue-900 uppercase">Hỏi Đáp Nhanh C# Core</h3>
+                    
+                    <div>
+                        <p class="font-bold text-gray-900">1. Khi nào Garbage Collector (GC) chạy?</p>
+                        <p class="text-gray-700 mt-1">GC chạy tự động khi thỏa mãn 1 trong 3 điều kiện:</p>
+                        <ul class="list-none pl-4 space-y-1 text-sm mt-1 text-gray-600">
+                            <li>- Hệ điều hành báo sắp hết bộ nhớ vật lý.</li>
+                            <li>- Vùng nhớ Generation 0 (nơi chứa object mới tạo) bị đầy.</li>
+                            <li>- Cố tình gọi hàm <code>GC.Collect()</code>.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-gray-900">2. Tại sao GC pause (Stop-the-world) lại xảy ra?</p>
+                        <p class="text-gray-700 mt-1">Khi GC dọn rác, nó phải thực hiện "Compact" (dồn phân mảnh). Việc này làm thay đổi địa chỉ vật lý của các object trên Heap. Do đó, GC buộc phải "Pause" tất cả các thread đang chạy lại để cập nhật con trỏ (pointer) trỏ đến địa chỉ mới. Nếu không pause, app sẽ gọi vào vùng nhớ rác và bị crash (Access Violation).</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-gray-900">3. Bản chất của IDisposable & từ khóa using là gì?</p>
+                        <p class="text-gray-700 mt-1">GC chỉ tự dọn được "Managed Resource" (bộ nhớ RAM). Nó KHÔNG biết dọn "Unmanaged Resource" (kết nối Database, File stream, Network stream). IDisposable ép lập trình viên viết hàm <code>Dispose()</code> để đóng các kết nối này.</p>
+                        <p class="text-gray-700 mt-1"><code>using</code> chỉ là "cú pháp viết tắt" (syntactic sugar) của khối lệnh <code>try { ... } finally { obj.Dispose(); }</code>, đảm bảo dù code lỗi văng exception thì kết nối vẫn được đóng lại.</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-gray-900">4. Sự khác biệt cốt lõi giữa struct và class?</p>
+                        <ul class="list-none pl-4 mt-1 text-gray-700 space-y-2">
+                            <li><strong>struct</strong> là Value Type: Lưu ở Stack (truy xuất cực nhanh, tự hủy khi hết hàm), khi gán/truyền vào hàm là nó copy ra một bản sao mới.</li>
+                            <li><strong>class</strong> là Reference Type: Lưu ở Heap, Stack chỉ giữ con trỏ. Khi gán là truyền tham chiếu (sửa chỗ này, chỗ kia bị đổi theo).</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-gray-900">5. Khi nào dùng IEnumerable, khi nào dùng IQueryable?</p>
+                        <ul class="list-none pl-4 mt-1 text-gray-700 space-y-2">
+                            <li><strong>IQueryable:</strong> Dịch code C# thành câu lệnh SQL và chạy trên Database server. Dùng khi muốn lọc dữ liệu (Where, Take) từ DB rồi mới kéo về.</li>
+                            <li><strong>IEnumerable:</strong> Kéo toàn bộ data về RAM của server C# rồi mới thực hiện lọc. Dùng khi thao tác với List/Array có sẵn trong bộ nhớ.</li>
+                            <li><mark class="bg-red-200 text-red-900 px-1 rounded">Lỗi chí mạng:</mark> Dùng IEnumerable để Where một bảng có triệu dòng sẽ làm sập RAM server ngay lập tức (vì nó SELECT toàn bộ bảng về RAM rồi mới lọc).</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-gray-900">6. AsNoTracking dùng để làm gì và khi nào dùng?</p>
+                        <p class="text-gray-700 mt-1">Mặc định EF Core sẽ "theo dõi" (Track) mọi object nó kéo từ DB lên RAM để xem bạn có sửa gì không, hòng gọi <code>SaveChanges()</code>. Việc tracking này rất tốn RAM và CPU.</p>
+                        <p class="text-gray-700 mt-1">Thêm <code>.AsNoTracking()</code> vào câu query để bảo EF: "Chỉ đọc lên để xem/hiển thị, không cần theo dõi". Hiệu năng đọc sẽ tăng vọt. Rất phù hợp khi làm các chức năng xuất báo cáo, xuất Excel.</p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-gray-900">7. Phân biệt Lazy Loading và Eager Loading?</p>
+                        <ul class="list-none pl-4 mt-1 text-gray-700 space-y-2">
+                            <li><strong>Lazy Loading:</strong> Chỉ lấy bảng chính. Khi code C# gọi tới object con (nav property), nó mới ngầm bắn thêm 1 câu SELECT xuống DB. 
+                                Dễ gây <span class="has-tooltip relative cursor-help border-b border-dashed border-blue-600 text-blue-700">lỗi N+1
+                                    <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">1 câu Query lấy danh sách cha, theo sau là N câu Query lấy chi tiết con trong vòng lặp vòng lặp.</span>
+                                </span> (gọi DB hàng trăm lần trong vòng lặp).
+                            </li>
+                            <li><strong>Eager Loading:</strong> Dùng <code>.Include()</code>. Nó dùng JOIN trong SQL để lấy cả bảng chính và bảng con ngay trong 1 lần gọi DB duy nhất.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-gray-900">8. Concurrency (Đồng thời) xử lý thế nào trong hệ thống ERP?</p>
+                        <p class="text-gray-700 mt-1">Đây là bài toán 2 người cùng sửa 1 hóa đơn cùng lúc. C# ERP thường dùng <strong>Optimistic Concurrency (Lạc quan)</strong>: Thêm 1 cột RowVersion (hoặc Timestamp) vào DB.</p>
+                        <p class="text-gray-700 mt-1">Khi Update, EF sẽ ngầm kiểm tra <code>WHERE Id = 1 AND RowVersion = [phiên bản lúc vừa mở form]</code>. Người lưu sau sẽ bị văng lỗi <code>DbUpdateConcurrencyException</code>. Lập trình viên bắt lỗi này và báo người dùng: "Dữ liệu đã bị người khác thay đổi".</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="bg-emerald-600 px-6 py-4">
+                <h2 class="text-xl font-bold text-white">2. SQL & Database</h2>
+            </div>
+            
+            <div class="p-6 md:p-8 space-y-8">
+                
+                <div>
+                    <h3 class="text-xl font-bold text-emerald-800 border-b border-gray-200 pb-2 mb-4">Index — Cốt lõi của Performance</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Clustered Index:</strong> quyết định thứ tự vật lý của data trên đĩa cứng. Mỗi bảng chỉ có 1. Thường tự động gán cho Primary Key.<br>
+                            <span class="pl-6 text-sm text-gray-600">→ Nếu insert random GUID làm PK → gây phân mảnh trang (page fragmentation) cao → nên dùng <code>NEWSEQUENTIALID()</code> hoặc <code>INT IDENTITY</code>.</span>
+                        </li>
+                        <li><strong>Non-clustered Index:</strong> Cấu trúc B-tree riêng biệt, leaf node chứa pointer (con trỏ) chỉ đến row thực tế. Một bảng có thể có nhiều non-clustered index.</li>
+                        <li><strong>Covering Index:</strong> index chứa đủ column mà query cần → Database không cần quay lại table gốc để lấy thêm data (Key Lookup). Dùng cú pháp <code>INCLUDE(col1, col2)</code>.<br>
+                            <span class="pl-6 text-sm text-gray-600">→ Ví dụ: query <code>SELECT Name, Price WHERE CategoryId = 5</code> → Tạo index trên <code>(CategoryId) INCLUDE (Name, Price)</code>.</span>
+                        </li>
+                        <li><strong>Index Seek vs Scan:</strong> Seek = Tốt (tìm kiếm nhị phân dùng index), Scan = Xấu (quét đọc toàn bộ bảng). Xem trong Execution Plan.</li>
+                        <li><mark class="bg-red-200 text-red-900 px-1 rounded">Khi nào KHÔNG nên index:</mark> Cột có độ phân tán (cardinality) thấp (như cột Giới tính M/F), bảng quá nhỏ, bảng bị Ghi/Update liên tục (write-heavy).</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-emerald-800 border-b border-gray-200 pb-2 mb-4">Transaction & ACID</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>ACID:</strong> <strong>A</strong>tomicity (thành công tất cả hoặc hủy hết), <strong>C</strong>onsistency (data luôn hợp lệ/đúng rule), <strong>I</strong>solation (các transaction độc lập không dẫm chân nhau), <strong>D</strong>urability (đã commit là ghi vào ổ cứng vĩnh viễn).</li>
+                        <li><strong>Isolation levels</strong> (từ thấp đến cao): <code>READ UNCOMMITTED</code> → <code>READ COMMITTED</code> → <code>REPEATABLE READ</code> → <code>SERIALIZABLE</code>.<br>
+                            <span class="pl-6 text-sm text-gray-600">→ Mỗi level giải quyết 1 vấn đề: Dirty Read, Non-repeatable Read, Phantom Read.</span>
+                        </li>
+                        <li>SQL Server mặc định là: <code>READ COMMITTED</code>. Nên dùng <code>SNAPSHOT</code> isolation để giảm blocking (khóa bảng) mà data vẫn nhất quán.</li>
+                        <li><strong>
+                            <span class="has-tooltip relative cursor-help border-b border-dashed border-emerald-600 text-emerald-700">Deadlock
+                                <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Tiến trình A giữ tài nguyên 1 chờ tài nguyên 2. Tiến trình B giữ tài nguyên 2 chờ tài nguyên 1. Cả 2 đứng hình.</span>
+                            </span>
+                        </strong>: 2 transaction chờ khóa của nhau. SQL Server sẽ tự detect và kill 1 cái (deadlock victim). <br>
+                            <span class="pl-6 text-sm text-gray-600">→ Phòng tránh: lock bảng/row theo đúng cùng 1 thứ tự, giữ transaction càng ngắn càng tốt.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-emerald-800 border-b border-gray-200 pb-2 mb-4">Stored Procedure vs View vs Function</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Stored Procedure:</strong> Có thể chứa logic if/else phức tạp, tạo transaction, biến OUTPUT. <strong>Không</strong> dùng được bên trong lệnh SELECT. <br>
+                            <span class="pl-6 text-sm text-gray-600">→ Lợi thế: Execution plan được cache lại → lần sau chạy nhanh hơn.</span>
+                        </li>
+                        <li><strong>View:</strong> Bảng ảo (virtual table), giúp đơn giản hóa query phức tạp. <em>Indexed View</em> = View được lưu vật lý (materialized), rất có lợi cho database read-heavy.</li>
+                        <li><strong>Function:</strong> Scalar Function (trả về 1 biến) vs Table-Valued Function (TVF - trả về bảng). <br>
+                            <span class="pl-6 text-sm text-red-600 font-medium">Lưu ý:</span> Scalar chậm vì nó gọi từng dòng (per-row). Inline TVF thì cực kỳ nhanh.
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-emerald-800 border-b border-gray-200 pb-2 mb-4">Query Tối Ưu Hay Gặp Thực Tế</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Tránh SELECT *:</strong> Chỉ lấy đúng column cần dùng, giảm tải băng thông network và memory RAM.</li>
+                        <li><strong>Tránh bọc Function trong mệnh đề WHERE:</strong> <code>WHERE YEAR(OrderDate) = 2024</code> → làm mất tác dụng của index (SARGable).<br>
+                            <span class="pl-6 text-sm text-gray-600">→ Viết lại chuẩn: <code>WHERE OrderDate >= '2024-01-01' AND OrderDate < '2025-01-01'</code>.</span>
+                        </li>
+                        <li><strong>EXISTS vs IN vs JOIN:</strong> <code>EXISTS</code> thường nhanh hơn <code>IN</code> khi subquery có số lượng lớn, vì nó áp dụng cơ chế short-circuit (thấy 1 cái là dừng luôn).</li>
+                        <li><strong>CTE (Common Table Expression):</strong> Cú pháp <code>WITH ... AS (...)</code> — giúp code rõ ràng hơn, đặc biệt dùng cho truy vấn đệ quy (recursive query) như cây phòng ban cha-con, BOM sản xuất.</li>
+                        <li><strong>NOLOCK / WITH(NOLOCK):</strong> Cho phép đọc dirty data (data đang sửa chưa commit). Hạn chế dùng, chỉ dùng cho Report cần lấy nhanh mà không cần độ chính xác tuyệt đối.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-emerald-50 p-5 rounded-lg">
+                    <h3 class="text-lg font-bold text-emerald-900 mb-2">10. Phân biệt Bảng tạm (#Table) và Biến bảng (@Table)?</h3>
+                    <ul class="list-none pl-4 space-y-2 text-gray-700">
+                        <li><strong>Bảng tạm (#Table):</strong> Có lưu thống kê (Statistics) giúp Query Optimizer chọn plan tốt, cho phép tạo Index tự do. Thích hợp cho dữ liệu lớn, bảng trung gian trong các Store Procedure tính giá thành phức tạp.</li>
+                        <li><strong>Biến bảng (@Table):</strong> Không lưu thống kê. Không tạo được Index (ngoại trừ cấu trúc tự tạo qua khai báo Khóa chính). Chỉ nên dùng khi dữ liệu cực nhỏ (&lt; 100 dòng).</li>
+                        <li>
+                            <div class="mt-2 bg-yellow-50 border-l-4 border-yellow-500 p-3 text-sm text-yellow-900">
+                                💡 <strong>Đính chính (Hay nhầm):</strong> Rất nhiều người nghĩ biến bảng <code>@Table</code> lưu hoàn toàn trên RAM. Sự thật là biến bảng <strong>vẫn được tạo vật lý trong database TempDB</strong> giống y hệt `#Table`. Sự khác biệt lớn nhất nằm ở phạm vi (Scope) và việc Transaction không rollback được `@Table`.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-12 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="bg-purple-600 px-6 py-4">
+                <h2 class="text-xl font-bold text-white">3. API & Architecture</h2>
+            </div>
+            
+            <div class="p-6 md:p-8 space-y-8">
+                
+                <div>
+                    <h3 class="text-xl font-bold text-purple-800 border-b border-gray-200 pb-2 mb-4">REST Nguyên Tắc Cốt Lõi</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Stateless (Phi trạng thái):</strong> mỗi request phải chứa đủ 100% thông tin để server hiểu, server không lưu state của client giữa các request. (JWT token truyền trong header là cách giữ user state mà vẫn stateless).</li>
+                        <li><strong>Resource-based URL:</strong> Dùng Danh từ số nhiều, không dùng Động từ. Ví dụ: Dùng <code>/api/invoices/{id}</code> thay vì <code>/api/getInvoice?id=5</code>.</li>
+                        <li><strong>HTTP Methods chuẩn xác:</strong> GET (read), POST (create), PUT (replace - đè toàn bộ), PATCH (update một phần), DELETE.</li>
+                        <li><strong>
+                            <span class="has-tooltip relative cursor-help border-b border-dashed border-purple-600 text-purple-700">Idempotent
+                                <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Tính lũy đẳng: Gọi 1 lần hay 100 lần thì kết quả và state của hệ thống không thay đổi.</span>
+                            </span>
+                        </strong>: GET/PUT/DELETE là idempotent. POST thì không (gọi POST 2 lần sẽ tạo ra 2 object).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-50 p-5 rounded-lg border border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">HTTP Status Code Quan Trọng</h3>
+                    <ul class="list-none space-y-2 text-gray-700">
+                        <li>✅ <strong>2xx (Thành công):</strong> 200 OK, 201 Created (POST xong), 204 No Content (DELETE xong).</li>
+                        <li>❌ <strong>4xx (Lỗi từ Client):</strong> 
+                            400 Bad Request (input sai), 
+                            401 Unauthorized (Chưa đăng nhập/sai token), 
+                            403 Forbidden (Đã đăng nhập nhưng không đủ quyền - role), 
+                            404 Not Found, 
+                            409 Conflict, 
+                            422 Unprocessable Entity (Validate logic fail).
+                        </li>
+                        <li>🔥 <strong>5xx (Lỗi từ Server):</strong> 500 Internal Server Error — <mark class="bg-red-200 text-red-900 px-1 rounded">Quy tắc vàng:</mark> Không bao giờ trả về stack trace lỗi cho client trên môi trường Production.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-purple-800 border-b border-gray-200 pb-2 mb-4">Authentication trong API</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>JWT (JSON Web Token):</strong> Cấu trúc 3 phần <code>Header.Payload.Signature</code>. Payload chứa claims (userId, role...). Token này Stateless, server chỉ cần dùng Secret Key để verify cái Signature mà không cần gọi vào DB.</li>
+                        <li><strong>Flow chuẩn:</strong> Access token (ngắn hạn, 15-60 phút) + Refresh token (dài hạn, 7 ngày). Refresh token nên lưu ở bảng Database hoặc <code>httpOnly cookie</code> để chống XSS.</li>
+                        <li><strong>Nhược điểm JWT:</strong> Token đã phát ra thì không thể "thu hồi/revoke" trực tiếp trên RAM. <br>
+                            <span class="pl-6 text-sm text-gray-600">→ Giải pháp: Lưu vào blacklist token trong Redis, hoặc dùng kỹ thuật Refresh Token Rotation (đổi refresh token liên tục).</span>
+                        </li>
+                        <li><strong>ASP.NET Core:</strong> Cấu hình bằng <code>AddAuthentication().AddJwtBearer(...)</code>, sau đó dùng attribute <code>[Authorize]</code> trên controller.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-purple-800 border-b border-gray-200 pb-2 mb-4">Middleware & Pipeline (ASP.NET Core)</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Request pipeline:</strong> Là chuỗi các block (middleware) xử lý request đi vào và response đi ra theo thứ tự. Đăng ký bằng <code>app.Use()</code>, <code>app.Run()</code>, <code>app.Map()</code>.</li>
+                        <li><strong>Thứ tự cực kỳ quan trọng:</strong> Exception handling → HTTPS redirect → Static files → Routing → Cors → Auth (Authentication) → Authorization → Endpoints.</li>
+                        <li><strong>Dependency Injection (DI) Lifetimes:</strong>
+                            <ul class="list-none pl-6 mt-1 text-sm space-y-1 text-gray-600">
+                                <li>- <code>Transient</code>: Tạo object mới mỗi lần được yêu cầu.</li>
+                                <li>- <code>Scoped</code>: Tạo 1 object duy nhất cho mỗi vòng đời của HTTP Request.</li>
+                                <li>- <code>Singleton</code>: Tạo 1 object duy nhất sống mãi suốt vòng đời của Application.</li>
+                            </ul>
+                        </li>
+                        <li><mark class="bg-red-200 text-red-900 px-1 rounded">Bug hay gặp (Captive Dependency):</mark> Inject 1 service <code>Scoped</code> vào bên trong 1 service <code>Singleton</code>. Singleton sống mãi, nên nó giữ cứng luôn cái Scoped khiến cái Scoped không bao giờ bị hủy. Dùng <code>IServiceScopeFactory</code> để khắc phục.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-purple-50 p-5 rounded-lg border border-purple-100">
+                    <h3 class="text-lg font-bold text-purple-900 mb-2">Sự khác biệt giữa In-memory Cache và Distributed Cache?</h3>
+                    <ul class="list-none pl-4 space-y-3 text-gray-700">
+                        <li><strong>In-memory Cache (như IMemoryCache trong C#):</strong> Lưu dữ liệu trực tiếp vào RAM của server đang chạy app. Tốc độ bàn thờ (nhanh nhất). <br>
+                            <em>Nhược điểm:</em> Nếu app scale ra 3 server (chạy Load Balancer) thì dữ liệu bị phân mảnh, server 1 có cache nhưng gọi vào server 2 lại miss cache. Khởi động lại app là mất sạch cache.
+                        </li>
+                        <li><strong>Distributed Cache (như Redis, Memcached):</strong> Là một server quản lý Cache riêng biệt nằm ngoài app. Cả 3 server app đều trỏ vào chung 1 cục Redis. <br>
+                            <em>Ưu điểm:</em> Đảm bảo dữ liệu đồng nhất. App restart cache vẫn còn. Hệ thống Scale-out dễ dàng. Độ trễ cao hơn In-memory một chút (do phải đi qua Network LAN) nhưng không đáng kể.
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-12 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="bg-sky-500 px-6 py-4">
+                <h2 class="text-xl font-bold text-white">4. ReactJS</h2>
+            </div>
+            
+            <div class="p-6 md:p-8 space-y-8">
+                
+                <div>
+                    <h3 class="text-xl font-bold text-sky-700 border-b border-gray-200 pb-2 mb-4">React Hooks Quan Trọng</h3>
+                    <ul class="space-y-4 pl-4 border-l-2 border-sky-200 text-gray-700">
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-sky-400"></span>
+                            <p><strong>useState:</strong> lưu state local. Hàm Setter là <strong>async</strong> (thực tế là batch update) — tuyệt đối không cố đọc state ngay sau khi gọi lệnh set.</p>
+                            <p class="text-sm text-gray-600 bg-gray-50 p-2 rounded mt-1 border border-gray-200">Ví dụ: Gọi <code>setCount(count + 1)</code> 3 lần trong loop thì kết quả chỉ tăng 1. Phải truyền callback: <code>setCount(prev => prev + 1)</code> để tránh <em>Stale Closure</em>.</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-sky-400"></span>
+                            <p><strong>useEffect:</strong> Xử lý side effect sau khi render xong. <br>
+                            - Dependency array <code>[]</code> = chỉ chạy đúng 1 lần khi mount.<br>
+                            - <code>[x]</code> = chạy lại mỗi khi x thay đổi.<br>
+                            - Bỏ trống <code>(không có array)</code> = chạy lại sau mỗi lần render.</p>
+                            <p class="text-sm text-red-600 mt-1">🔥 <strong>Lỗi memory leak:</strong> Quên viết hàm return cleanup function (clearTimeout, unsubscribe event, cancel fetch api) khi component unmount.</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-sky-400"></span>
+                            <p><strong>useCallback:</strong> Cache lại (memoize) địa chỉ bộ nhớ của 1 Function, tránh ép component con bị re-render vô ích khi truyền hàm đó xuống làm prop. Bắt buộc dùng khi Function đó được đặt trong dependency array của 1 useEffect khác.</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-sky-400"></span>
+                            <p><strong>useMemo:</strong> Cache lại 1 kết quả tính toán (computed value). Chỉ nên dùng khi phép tính đó quá nặng (hàng ngàn loop), <strong>không phải bạ đâu cũng dùng</strong> sẽ gây tốn RAM tạo cache.</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-sky-400"></span>
+                            <p><strong>useRef:</strong> Truy cập trực tiếp vào DOM element, <strong>hoặc</strong> dùng để lưu trữ một biến số mà khi biến số đó thay đổi thì KHÔNG ép component re-render (ví dụ lưu <code>setInterval ID</code>, hoặc lưu <code>previous value</code>).</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-sky-700 border-b border-gray-200 pb-2 mb-4">Virtual DOM & Reconciliation</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li><strong>Virtual DOM:</strong> Bản copy bằng Javascript siêu nhẹ của DOM thật. Thuật toán React sẽ so sánh (diff) VDOM cũ với VDOM mới → tìm ra đúng điểm khác biệt → Cập nhật vào DOM thật một cách tối ưu nhất (Reconciliation).</li>
+                        <li><strong>Key prop trong list:</strong> Giúp React định danh chính xác item nào vừa bị thay đổi/xóa/thêm mới. <mark class="bg-yellow-200 px-1 rounded">Tuyệt đối không dùng <code>index</code> làm key</mark> nếu danh sách đó có tính năng re-order (sắp xếp, kéo thả), thêm xóa giữa chừng.</li>
+                        <li><strong>Component bị re-render khi nào:</strong> State đổi, Props đổi, Context đổi, Parent bị re-render. Dùng <code>React.memo()</code> bọc component lại để skip re-render nếu Props truyền vào không thay đổi.</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-50 p-5 rounded-lg border border-gray-200">
+                        <h3 class="text-lg font-bold text-gray-800 mb-3">State Management</h3>
+                        <ul class="space-y-2 text-gray-700 text-sm">
+                            <li><strong>Context API:</strong> Tránh 
+                                <span class="has-tooltip relative cursor-help border-b border-dashed border-sky-600 text-sky-700">prop drilling
+                                    <span class="tooltip-text absolute z-10 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-gray-900 text-white text-xs rounded shadow-lg text-center">Tình trạng phải chuyền prop qua quá nhiều component trung gian con-cháu.</span>
+                                </span>. 
+                                Phù hợp cho Theme (Dark/Light), Auth (User Info), Locale (Đa ngôn ngữ). <em>Lưu ý: Không thể thay thế Redux trong việc quản lý logic state lớn, thay đổi liên tục.</em>
+                            </li>
+                            <li><strong>Redux / Zustand:</strong> Dùng khi state phức tạp, nhiều component nằm chéo nhau cùng đọc/ghi data, cần DevTools để tracking time-travel debug.</li>
+                            <li><strong>Lifting state up:</strong> Khi 2 sibling component (anh em) cần dùng chung 1 state, hãy "nhấc" state đó lên component cha chung gần nhất của chúng.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-50 p-5 rounded-lg border border-gray-200">
+                        <h3 class="text-lg font-bold text-gray-800 mb-3">Performance Best Practices</h3>
+                        <ul class="space-y-2 text-gray-700 text-sm">
+                            <li><strong>Code splitting:</strong> Dùng <code>React.lazy()</code> + <code>Suspense</code> để load component khi thực sự cần (Lazy load router), giúp giảm dung lượng file JS bundle ban đầu.</li>
+                            <li><strong>Lỗi Inline Object:</strong> Tránh khai báo object literal rỗng trực tiếp trong JSX. Ví dụ truyền <code>style={{color:'red'}}</code> sẽ tạo ra 1 vùng nhớ object mới tinh sau <strong>mỗi lần render</strong> → phá vỡ tính năng memo của component con.</li>
+                            <li><strong>Fetch data pattern:</strong> Dùng <code>useEffect</code> + <code>useState</code>, hoặc hiện tại chuẩn công nghiệp nên dùng thư viện <strong>React Query (TanStack) / SWR</strong> để tự động lo việc Caching, loading state, error state.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-12 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="bg-rose-600 px-6 py-4">
+                <h2 class="text-xl font-bold text-white">5. Design Patterns & SOLID trong C# ERP</h2>
+            </div>
+            
+            <div class="p-6 md:p-8 space-y-8">
+                
+                <div>
+                    <h3 class="text-xl font-bold text-rose-800 border-b border-gray-200 pb-2 mb-4">Các Pattern hay dùng trong ERP / Enterprise</h3>
+                    <ul class="space-y-4 pl-4 border-l-2 border-rose-200 text-gray-700">
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-rose-400"></span>
+                            <p><strong>Repository Pattern:</strong> Tách biệt logic truy cập database (SQL) ra khỏi Business Logic. Tạo Interface <code>IInvoiceRepository</code> và class implement <code>InvoiceRepository</code>.<br>
+                            <span class="text-sm text-gray-600">Lợi ích: Dễ test bằng cách giả lập (Mock), dễ dàng đổi core Database sau này. Thường bị nhầm lẫn với DAO (Data Access Object) — dù chúng tương đối giống nhau về mặt ý tưởng.</span></p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-rose-400"></span>
+                            <p><strong>Unit of Work (UoW):</strong> Gom nhóm nhiều thao tác Repository vào chung 1 Transaction duy nhất (Save tất cả hoặc Rollback tất cả). Thường đi cặp với Repository.<br>
+                            <span class="text-sm text-gray-600 font-medium">Lưu ý Entity Framework:</span> Bản thân class <code>DbContext</code> của EF Core đã chính là sự kết hợp của Unit of Work + Repository (DbSet) có sẵn.</p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-rose-400"></span>
+                            <p><strong>Factory Pattern:</strong> Giao phó việc khởi tạo Object cho 1 class khác mà client không cần biết class cụ thể. <br>
+                            <span class="text-sm text-gray-600">Ví dụ: Gọi <code>DocumentFactory.Create("Invoice")</code> nó sẽ tự new ra class <code>InvoiceDocument</code>. Dùng cực nhiều khi hệ thống có hàng tá loại chứng từ khác nhau.</span></p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-rose-400"></span>
+                            <p><strong>Singleton:</strong> Đảm bảo chỉ có 1 Object Instance tồn tại suốt vòng đời app. <br>
+                            <span class="text-sm text-gray-600">Trong .NET Core, cách sạch nhất là ủy quyền cho DI: đăng ký <code>builder.Services.AddSingleton&lt;T&gt;()</code>. <br>
+                            <mark class="bg-red-200 px-1 rounded">Anti-pattern:</mark> Lạm dụng tự viết Singleton tĩnh tạo ra Global State, làm code cứng nhắc và cực kỳ khó Unit Test. Cẩn thận lỗi Thread-safe khi dùng chung.</span></p>
+                        </li>
+                        <li class="relative">
+                            <span class="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-rose-400"></span>
+                            <p><strong>Observer / Event (Publish-Subscribe):</strong> Một Object phát sự kiện, nhiều Object khác nằm chờ lắng nghe. C# tích hợp tận răng bằng từ khóa <code>event</code> và <code>delegate</code>.<br>
+                            <span class="text-sm text-gray-600">Ví dụ thực tế ERP: Sau khi Lưu Hóa đơn xong → Publish event <code>InvoiceCreatedEvent</code> → Các handler khác tự động bắt sóng: 1 cái gửi Email, 1 cái gọi trừ Tồn Kho... (Rất tốt để Decouple code).</span></p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-rose-50 p-6 rounded-xl border border-rose-100">
+                    <h3 class="text-lg font-bold text-rose-900 mb-4 uppercase">Nguyên Tắc SOLID</h3>
+                    <ul class="list-none space-y-3 text-gray-700">
+                        <li><strong class="text-rose-700">S — Single Responsibility (Đơn Trách Nhiệm):</strong> Mỗi class chỉ có 1 và chỉ 1 lý do để thay đổi. Class <code>InvoiceService</code> chỉ chứa logic nghiệp vụ tính toán tiền, <strong>không</strong> trộn lẫn code gọi xuống SQL hay gọi code gửi Email vào đó.</li>
+                        
+                        <li><strong class="text-rose-700">O — Open/Closed (Đóng Mở):</strong> Mở để mở rộng (Thêm tính năng), Đóng để sửa đổi (Không sửa code cũ). Khi công ty có thêm loại chứng từ mới → Tạo class mới kế thừa interface cũ, tuyệt đối không chui vào code hàm cũ thêm logic <code>if/else</code>. Dùng Interface + DI để đạt được điều này.</li>
+                        
+                        <li><strong class="text-rose-700">L — Liskov Substitution (Thay thế Liskov):</strong> Class con có thể được dùng thay thế hoàn toàn cho class cha mà không làm sập chương trình. <br>
+                        <span class="text-sm text-gray-600">Vi phạm hay gặp nhất: Ép class con kế thừa class cha (hoặc implement Interface) sau đó override 1 số hàm nhưng bên trong lại quăng lỗi <code>throw new NotImplementedException()</code>.</span></li>
+                        
+                        <li><strong class="text-rose-700">I — Interface Segregation (Phân tách Interface):</strong> Nhiều interface nhỏ, chuyên biệt sẽ tốt hơn 1 interface khổng lồ chứa mọi thứ. Không ép class phải implement những method mà nó hoàn toàn không cần dùng.</li>
+                        
+                        <li><strong class="text-rose-700">D — Dependency Inversion (Đảo ngược Phụ thuộc):</strong> Module cấp cao không phụ thuộc vào Module cấp thấp. Cả 2 cùng phụ thuộc vào Abstraction (Interface). Code phụ thuộc vào Giao ước (Interface) chứ không phụ thuộc vào Code thực thi (Implementation) cụ thể.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="mb-12 bg-gray-900 rounded-2xl shadow-lg border border-gray-700 overflow-hidden text-gray-200">
+            <div class="bg-gray-800 px-6 py-4 border-b border-gray-700 flex items-center">
+                <span class="text-2xl mr-3">🎙️</span>
+                <h2 class="text-xl font-bold text-white">6. Trả Lời Phỏng Vấn Thực Tế (Hành Vi & Kinh Nghiệm)</h2>
+            </div>
+            
+            <div class="p-6 md:p-8 space-y-8">
+                
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <h4 class="text-lg font-bold text-blue-400 mb-2">Q: "Tự học 7 năm, bạn bù đắp lý thuyết thiếu hụt như thế nào?"</h4>
+                    <p class="italic text-gray-400 mb-2">→ Nêu cách học từ thực tế, source tham khảo (docs, blog, GitHub), kết quả cụ thể.</p>
+                    <div class="bg-gray-800 p-4 rounded text-sm text-gray-300">
+                        <p>"Đúng là tôi không có nền tảng học thuật bài bản từ trường lớp, nhưng tôi nhận ra điều đó khá sớm và chủ động bù đắp theo cách riêng của mình. Cụ thể, khi tôi gặp một vấn đề trong dự án thực tế — chẳng hạn xử lý một câu query cực chậm trên bảng chứa vài triệu dòng — tôi không chỉ lên mạng copy lệnh fix xong rồi thôi. Tôi dành thêm thời gian đọc sâu vào tài liệu gốc của Microsoft về Index Internals, học cách đọc Execution Plan, hiểu cơ chế B-Tree. Tôi lấy thực hành để dẫn dắt lý thuyết."</p>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-emerald-500 pl-4">
+                    <h4 class="text-lg font-bold text-emerald-400 mb-2">Q: "Kể về hệ thống/logic phức tạp nhất bạn từng xây dựng?"</h4>
+                    <p class="italic text-gray-400 mb-2">→ Nêu ví dụ về ERP, phân bổ chi phí, scale, challenge và cách giải.</p>
+                    <div class="bg-gray-800 p-4 rounded text-sm text-gray-300 space-y-3">
+                        <p>Trong quá trình làm hệ thống ERP / Kế toán sản xuất, bài toán phức tạp nhất là <strong>Phân bổ chi phí sản xuất</strong>. Tôi đã xử lý 3 dạng bài toán cốt lõi:</p>
+                        <ul class="list-disc list-inside pl-2 space-y-2">
+                            <li><strong>Bài toán phân bổ (Allocation):</strong> Cuối tháng nhận hóa đơn điện 50 triệu cho nhà máy. Nhà máy sản xuất bánh A, B, C. Phải viết code thuật toán chia tỷ lệ chi phí này theo định mức tiêu thức (số lượng, NVL) sao cho tổng phân bổ cộng lại <strong>không bị lệch 1 đồng do sai số làm tròn số thập phân</strong>.</li>
+                            <li><strong>Bài toán dở dang (WIP - Work In Process):</strong> Đến ngày 30 chốt sổ, có các mẻ bánh nướng dở. Phải thiết kế hệ thống tính toán mức độ hoàn thành (vd: 50%) để treo lại phần chi phí nguyên liệu đó, không cộng dồn vào giá thành của lô bánh đã chín.</li>
+                            <li><strong>Bài toán đệ quy/tuần hoàn (Circular Dependency):</strong> Phân xưởng A sản xuất ra "Sợi" cấp cho xưởng B dệt "Vải", vải đưa cho xưởng C may "Áo". Đôi khi xưởng A lại thu hồi phế liệu từ xưởng C. Dữ liệu đan chéo thành một đồ thị mạng nhện vòng tròn. Tôi đã giải quyết bằng thuật toán Đệ quy (Recursive CTE trong SQL Server) và mô hình xử lý Graph Data bằng C# ở tầng Application.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-yellow-500 pl-4">
+                    <h4 class="text-lg font-bold text-yellow-400 mb-2">Q: "Bạn xử lý Performance Issue như thế nào?"</h4>
+                    <p class="italic text-gray-400 mb-2">→ Quy trình: Profile → Tìm Bottleneck (điểm nghẽn) → Measure → Fix → Measure lại.</p>
+                    <div class="bg-gray-800 p-4 rounded text-sm text-gray-300">
+                        <p>"Tôi tuân thủ nguyên tắc không bao giờ tối ưu hóa mù quáng dựa trên phỏng đoán. Bước 1 luôn là Profiling. Nếu là vấn đề Backend/Memory, tôi dùng dotTrace hoặc Visual Studio Profiler. Nếu là vấn đề Database, tôi bật SQL Server Profiler / Extended Events để bắt các câu query chạy trên 500ms. Sau đó, tôi mở Execution Plan xem cảnh báo: có bị Index Scan toàn bảng không? Có Key Lookup không? Thiếu Covering Index ở cột nào? Tôi tiến hành gắn Index hoặc sửa lại code LINQ/SQL, sau đó đo lường lại (Measure) để chứng minh tốc độ cải thiện từ X giây xuống Y mili-giây."</p>
+                    </div>
+                </div>
+
+                <div class="border-l-4 border-purple-500 pl-4">
+                    <h4 class="text-lg font-bold text-purple-400 mb-2">Q: "Làm việc độc lập vs Teamwork?"</h4>
+                    <p class="italic text-gray-400 mb-2">→ Nêu ví dụ chứng minh làm được cả hai. Nắm bắt được giới hạn của việc làm một mình.</p>
+                    <div class="bg-gray-800 p-4 rounded text-sm text-gray-300 space-y-2">
+                        <p>"Tôi làm tốt cả hai và tùy vào context, tôi biết mình cần bật 'chế độ' nào. Về độc lập: do tự học nhiều năm, khả năng tự research của tôi rất cao. Khi được giao tính năng khó chưa từng làm (như Real-time chat), tôi sẽ tự cày docs, xây dựng bản Proof of Concept (WebSocket/SignalR) trước khi hỏi leader."</p>
+                        <p>"Tuy nhiên, tôi hiểu làm một mình rất dễ sinh ra rủi ro 'Tự kỷ ám thị' hướng giải quyết. Sau khi có kết quả ban đầu, tôi sẽ viết document rút gọn và tổ chức buổi sync ngắn với team để share kiến thức, đồng thời nhận feedback sớm trước khi lún quá sâu vào một hướng sai. Điểm tôi đang cố cải thiện là quản lý thời gian bế tắc: tôi đặt rule cá nhân là nếu stuck (mắc kẹt) liên tục 2 tiếng không ra hướng giải quyết, tôi sẽ đứng dậy đi hỏi để đảm bảo tiến độ chung."</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
